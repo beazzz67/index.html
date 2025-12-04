@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Estequiometria</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: white;
+      overflow-x: hidden;
+    }
+    header {
+      text-align: center;
+      padding: 80px 20px 40px;
+      background: rgba(0,0,0,0.5);
+    }
+    h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      color: #facc15;
+      animation: fadeInDown 1.5s ease;
+    }
+    p {
+      font-size: 20px;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      animation: fadeInUp 2s ease;
+    }
+    .calculator {
+      background: rgba(255,255,255,0.95);
+      color: #1e3a8a;
+      border-radius: 12px;
+      padding: 30px;
+      max-width: 500px;
+      margin: 20px auto;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      animation: popIn 1s ease;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      border: none;
+      font-weight: bold;
+      background: #facc15;
+      color: #1e3a8a;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      width: 100%;
+    }
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255,255,255,0.6);
+    }
+    #resultado {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      text-align: center;
+      color: #2563eb;
+    }
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      padding: 20px;
+      background: rgba(0,0,0,0.4);
+      animation: fadeIn 3s ease;
+    }
+    @keyframes fadeInDown { from {opacity:0; transform:translateY(-50px);} to {opacity:1; transform:translateY(0);} }
+    @keyframes fadeInUp { from {opacity:0; transform:translateY(50px);} to {opacity:1; transform:translateY(0);} }
+    @keyframes popIn { from {opacity:0; transform:scale(0.9);} to {opacity:1; transform:scale(1);} }
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    .bubble { position:absolute; bottom:-100px; background:rgba(255,255,255,0.2); border-radius:50%; animation:rise 15s infinite ease-in; }
+    @keyframes rise { from {transform:translateY(0) scale(1); opacity:1;} to {transform:translateY(-1200px) scale(1.5); opacity:0;} }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🔢 Calculadora de Estequiometria</h1>
+    <p>Calcule facilmente o número de mols a partir da massa e da massa molar.</p>
+  </header>
+
+  <main>
+    <div class="calculator">
+      <label for="massa">Massa da substância (g):</label>
+      <input type="number" id="massa" placeholder="Ex: 36">
+
+      <label for="massaMolar">Massa molar (g/mol):</label>
+      <input type="number" id="massaMolar" placeholder="Ex: 18">
+
+      <button onclick="calcular()">Calcular</button>
+
+      <div id="resultado"></div>
+    </div>
+
+    <a href="index.html" class="btn">← Voltar para a Capa</a>
+  </main>
+
+  <!-- Bolhas animadas -->
+  <div class="bubble" style="width:40px;height:40px;left:15%;animation-duration:12s;"></div>
+  <div class="bubble" style="width:60px;height:60px;left:45%;animation-duration:18s;"></div>
+  <div class="bubble" style="width:30px;height:30px;left:65%;animation-duration:10s;"></div>
+  <div class="bubble" style="width:50px;height:50px;left:80%;animation-duration:20s;"></div>
+
+  <footer>
+    © 2025 — Calculadora de Química | Beatriz
+  </footer>
+
+  <script>
+    function calcular() {
+      const massa = parseFloat(document.getElementById("massa").value);
+      const massaMolar = parseFloat(document.getElementById("massaMolar").value);
+      if (!massa || !massaMolar || massaMolar === 0) {
+        document.getElementById("resultado").textContent = "Por favor, insira valores válidos.";
+        return;
+      }
+      const n = massa / massaMolar;
+      document.getElementById("resultado").textContent = `Número de mols (n): ${n.toFixed(2)} mol`;
+    }
+  </script>
+</body>
+</html>

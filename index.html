@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Estequiometria Fácil</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: white;
+      overflow-x: hidden;
+    }
+    header {
+      text-align: center;
+      padding: 120px 20px;
+      position: relative;
+    }
+    h1 {
+      font-size: 56px;
+      margin-bottom: 20px;
+      color: #facc15;
+      animation: fadeInDown 1.5s ease;
+    }
+    p {
+      font-size: 22px;
+      max-width: 700px;
+      margin: 0 auto 40px;
+      animation: fadeInUp 2s ease;
+    }
+    .btns {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      animation: fadeIn 2.5s ease;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px rgba(255,255,255,0.6);
+    }
+    .btn-primary { background: #facc15; color: #1e3a8a; }
+    .btn-secondary { background: #fff; color: #2563eb; }
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      padding: 20px;
+      font-size: 14px;
+      background: rgba(0,0,0,0.4);
+      animation: fadeIn 3s ease;
+    }
+
+    /* ✨ Animações em CSS */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Bolhas animadas no fundo */
+    .bubble {
+      position: absolute;
+      bottom: -100px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      animation: rise 15s infinite ease-in;
+    }
+    @keyframes rise {
+      from { transform: translateY(0) scale(1); opacity: 1; }
+      to { transform: translateY(-1200px) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🔬 Estequiometria Fácil 🔬</h1>
+    <p>Aprenda química com clareza, tecnologia e interatividade. Explore os módulos, use simuladores e pratique com a calculadora.</p>
+    <div class="btns">
+      <a href="recursos.html" class="btn btn-primary">Softwares e Simuladores</a>
+      <a href="calculadora.html" class="btn btn-secondary">Calculadora</a>
+      <a href="modules.html" class="btn btn-primary">Módulos de Estudo</a>
+      <a href="quiz.html" class="btn btn-secondary">Quiz Interativo</a>
+      <a href="conteudo.html" class="btn btn-primary">Conteúdo/Explicação</a>
+    </div>
+
+    <!-- Bolhas animadas -->
+    <div class="bubble" style="width:40px; height:40px; left:20%; animation-duration:12s;"></div>
+    <div class="bubble" style="width:60px; height:60px; left:50%; animation-duration:18s;"></div>
+    <div class="bubble" style="width:30px; height:30px; left:70%; animation-duration:10s;"></div>
+    <div class="bubble" style="width:50px; height:50px; left:85%; animation-duration:20s;"></div>
+  </header>
+
+  <footer>
+    © 2025 — Site educacional de Química | Beatriz
+  </footer>
+</body>
+</html>

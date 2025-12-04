@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Recursos de Ensino de Química</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: white;
+      overflow-x: hidden;
+    }
+    header {
+      text-align: center;
+      padding: 100px 20px 40px;
+      background: rgba(0,0,0,0.5);
+    }
+    h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      color: #facc15;
+      animation: fadeInDown 1.5s ease;
+    }
+    p {
+      font-size: 20px;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      animation: fadeInUp 2s ease;
+    }
+    .resources {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+      animation: fadeIn 2.5s ease;
+    }
+    .card {
+      background: rgba(255,255,255,0.95);
+      color: #1e3a8a;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: popIn 1s ease;
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.3);
+    }
+    .card h2 {
+      margin-top: 0;
+      color: #2563eb;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      background: #facc15;
+      color: #1e3a8a;
+      transition: transform 0.2s;
+    }
+    .btn:hover { transform: scale(1.1); }
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px;
+      font-size: 14px;
+      background: rgba(0,0,0,0.4);
+      animation: fadeIn 3s ease;
+    }
+
+    @keyframes fadeInDown { from {opacity:0; transform:translateY(-50px);} to {opacity:1;transform:translateY(0);} }
+    @keyframes fadeInUp { from {opacity:0; transform:translateY(50px);} to {opacity:1;transform:translateY(0);} }
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    @keyframes popIn { from {opacity:0; transform:scale(0.9);} to {opacity:1;transform:scale(1);} }
+
+    .bubble {
+      position: absolute;
+      bottom: -100px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      animation: rise 15s infinite ease-in;
+    }
+    @keyframes rise {
+      from { transform: translateY(0) scale(1); opacity: 1; }
+      to { transform: translateY(-1200px) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🔧 Recursos de Ensino de Química</h1>
+    <p>Explore softwares, simuladores e materiais de apoio para aprofundar seus estudos.</p>
+  </header>
+
+  <main class="resources">
+    <div class="card">
+      <h2>PhET Simulations</h2>
+      <p>Simuladores interativos criados pela Universidade do Colorado. Permitem explorar conceitos de química, física e matemática de forma prática e visual, como reações químicas, equilíbrio e gases ideais.</p>
+      <a href="https://phet.colorado.edu/pt_BR/simulations/category/chemistry" target="_blank" class="btn">Acessar PhET</a>
+    </div>
+    <div class="card">
+      <h2>ChemCollective</h2>
+      <p>Laboratório virtual que oferece experimentos simulados, problemas contextualizados e tutoriais. Ideal para praticar cálculos estequiométricos e explorar cenários de laboratório sem riscos.</p>
+      <a href="http://chemcollective.org/" target="_blank" class="btn">Abrir ChemCollective</a>
+    </div>
+    <div class="card">
+      <h2>Khan Academy</h2>
+      <p>Plataforma educacional gratuita com vídeos e exercícios sobre química geral. Inclui conteúdos de estequiometria, leis ponderais, mol e massa molar, com explicações passo a passo.</p>
+      <a href="https://pt.khanacademy.org/science/chemistry" target="_blank" class="btn">Ver Khan Academy</a>
+    </div>
+    <div class="card">
+      <h2>Química Nova na Escola (QNEsc – SBQ)</h2>
+      <p>Revista brasileira da Sociedade Brasileira de Química. Publica artigos, propostas didáticas e reflexões sobre ensino de química, com foco em práticas pedagógicas inovadoras.</p>
+      <a href="https://qnesc.sbq.org.br/" target="_blank" class="btn">Explorar QNEsc</a>
+    </div>
+    <div class="card">
+      <h2>ACS Education</h2>
+      <p>Recursos educacionais da American Chemical Society. Oferece jogos, atividades, planos de aula e materiais de apoio para professores e estudantes de química em diferentes níveis.</p>
+      <a href="https://www.acs.org/education.html" target="_blank" class="btn">Ver ACS Education</a>
+    </div>
+    <div class="card">
+      <h2>RSC Learn Chemistry</h2>
+      <p>Plataforma da Royal Society of Chemistry com materiais didáticos, experimentos virtuais, artigos e recursos interativos para apoiar o ensino e a aprendizagem da química.</p>
+      <a href="https://edu.rsc.org/" target="_blank" class="btn">Explorar RSC Learn Chemistry</a>
+    </div>
+  </main>
+
+  <!-- Bolhas animadas -->
+  <div class="bubble" style="width:40px;height:40px;left:15%;animation-duration:12s;"></div>
+  <div class="bubble" style="width:60px;height:60px;left:45%;animation-duration:18s;"></div>
+  <div class="bubble" style="width:30px;height:30px;left:65%;animation-duration:10s;"></div>
+  <div class="bubble" style="width:50px;height:50px;left:80%;animation-duration:20s;"></div>
+
+  <footer>
+    © 2025 — Recursos de Química | Beatriz
+  </footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Reagente Limitante</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { margin:0; font-family:'Segoe UI',Arial; background:linear-gradient(135deg,#1e3a8a,#2563eb); color:white; overflow-x:hidden; }
+    header { text-align:center; padding:100px 20px 40px; background:rgba(0,0,0,0.5); }
+    h1 { font-size:48px; color:#facc15; animation:fadeInDown 1.5s ease; }
+    p { font-size:20px; max-width:700px; margin:0 auto 30px; animation:fadeInUp 2s ease; }
+    section { background:rgba(255,255,255,0.9); color:#1e3a8a; border-radius:12px; padding:20px; margin:20px auto; max-width:800px; box-shadow:0 6px 12px rgba(0,0,0,0.2); animation:popIn 1s ease; }
+    h2 { color:#2563eb; }
+    .btn { display:inline-block; margin-top:20px; padding:12px 24px; border-radius:8px; text-decoration:none; font-weight:bold; background:#facc15; color:#1e3a8a; transition:transform 0.3s, box-shadow 0.3s; }
+    .btn:hover { transform:scale(1.1); box-shadow:0 0 20px rgba(255,255,255,0.6); }
+    footer { text-align:center; margin-top:60px; padding:20px; background:rgba(0,0,0,0.4); }
+    @keyframes fadeInDown{from{opacity:0;transform:translateY(-50px);}to{opacity:1;transform:translateY(0);} }
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(50px);}to{opacity:1;transform:translateY(0);} }
+    @keyframes popIn{from{opacity:0;transform:scale(0.9);}to{opacity:1;transform:scale(1);} }
+    .bubble{position:absolute;bottom:-100px;background:rgba(255,255,255,0.2);border-radius:50%;animation:rise 15s infinite ease-in;}
+    @keyframes rise{from{transform:translateY(0) scale(1);opacity:1;}to{transform:translateY(-1200px) scale(1.5);opacity:0;}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Reagente Limitante</h1>
+    <p>Descubra quem limita a reação e calcule o produto formado.</p>
+  </header>
+  <main>
+    <section>
+      <h2>Definição</h2>
+      <p>O reagente limitante é aquele que se consome primeiro, determinando a quantidade máxima de produto.</p>
+    </section>
+    <section>
+      <h2>Exemplo</h2>
+      <p>N₂ + 3 H₂ → 2 NH₃. Se houver menos H₂ do que o necessário, ele será o limitante.</p>
+    </section>
+    <a href="modules.html" class="btn">← Voltar aos Módulos</a>
+  </main>
+  <!-- Bolhas animadas -->
+  <div class="bubble" style="width:40px;height:40px;left:15%;animation-duration:12s;"></div>
+  <div class="bubble" style="width:60px;height:60px;left:45%;animation-duration:18s;"></div>
+  <div class="bubble" style="width:30px;height:30px;left:65%;animation-duration:10s;"></div>
+  <div class="bubble" style="width:50px;height:50px;left:80%;animation-duration:20s;"></div>
+  <footer>© 2025 — Módulo Limitante | Beatriz</footer>
+</body>
+</html>

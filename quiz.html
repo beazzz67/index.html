@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz de Estequiometria</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: white;
+      overflow-x: hidden;
+    }
+    header {
+      text-align: center;
+      padding: 80px 20px 40px;
+      background: rgba(0,0,0,0.5);
+    }
+    h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      color: #facc15;
+      animation: fadeInDown 1.5s ease;
+    }
+    p {
+      font-size: 20px;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      animation: fadeInUp 2s ease;
+    }
+    .quiz-box {
+      background: rgba(255,255,255,0.95);
+      color: #1e3a8a;
+      border-radius: 12px;
+      padding: 30px;
+      max-width: 600px;
+      margin: 20px auto;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      animation: popIn 1s ease;
+    }
+    .question {
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #2563eb;
+    }
+    .options label {
+      display: block;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+    .btn {
+      margin-top: 15px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      background: #facc15;
+      color: #1e3a8a;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.3s, box-shadow 0.3s;
+      width: 100%;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255,255,255,0.6);
+    }
+    #feedback {
+      margin-top: 15px;
+      font-weight: bold;
+      text-align: center;
+    }
+    #resultado {
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      margin-top: 20px;
+      color: #2563eb;
+    }
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px;
+      background: rgba(0,0,0,0.4);
+      animation: fadeIn 3s ease;
+    }
+    @keyframes fadeInDown { from {opacity:0; transform:translateY(-50px);} to {opacity:1; transform:translateY(0);} }
+    @keyframes fadeInUp { from {opacity:0; transform:translateY(50px);} to {opacity:1; transform:translateY(0);} }
+    @keyframes popIn { from {opacity:0; transform:scale(0.9);} to {opacity:1; transform:scale(1);} }
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    .bubble { position:absolute; bottom:-100px; background:rgba(255,255,255,0.2); border-radius:50%; animation:rise 15s infinite ease-in; }
+    @keyframes rise { from {transform:translateY(0) scale(1); opacity:1;} to {transform:translateY(-1200px) scale(1.5); opacity:0;} }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎯 Quiz de Estequiometria</h1>
+    <p>Responda às questões e veja imediatamente se acertou ou errou!</p>
+  </header>
+
+  <main>
+    <div class="quiz-box">
+      <div id="quiz"></div>
+      <button class="btn" id="nextBtn" onclick="nextQuestion()">Responder</button>
+      <p id="feedback"></p>
+      <p id="resultado"></p>
+    </div>
+
+    <a href="index.html" class="btn">← Voltar para a Capa</a>
+  </main>
+
+  <!-- Bolhas animadas -->
+  <div class="bubble" style="width:40px;height:40px;left:15%;animation-duration:12s;"></div>
+  <div class="bubble" style="width:60px;height:60px;left:45%;animation-duration:18s;"></div>
+  <div class="bubble" style="width:30px;height:30px;left:65%;animation-duration:10s;"></div>
+  <div class="bubble" style="width:50px;height:50px;left:80%;animation-duration:20s;"></div>
+
+  <footer>
+    © 2025 — Quiz de Química | Beatriz
+  </footer>
+
+  <script>
+    const perguntas = [
+      { q: "Qual é a fórmula para calcular o número de mols?", op: ["n = m / M", "n = M / m", "n = m × M"], ans: 0 },
+      { q: "Qual é a massa molar da água (H₂O)?", op: ["10 g/mol", "18 g/mol", "36 g/mol"], ans: 1 },
+      { q: "Se tenho 36 g de água, quantos mols isso representa?", op: ["1 mol", "2 mol", "18 mol"], ans: 1 },
+      { q: "Em uma reação balanceada, os coeficientes representam:", op: ["Massa em gramas", "Número de mols", "Volume em litros"], ans: 1 },
+      { q: "Se o rendimento teórico é 10 g e o experimental é 8 g, qual o rendimento?", op: ["80%", "100%", "50%"], ans: 0 }
+    ];
+
+    let atual = 0;
+    let acertos = 0;
+    let respondeu = false;
+
+    function mostrarPergunta() {
+      const p = perguntas[atual];
+      let html = `<div class="question">${p.q}</div>`;
+      p.op.forEach((opt, i) => {
+        html += `<label><input type="radio" name="q${atual}" value="${i}"> ${opt}</label>`;
+      });
+      document.getElementById("quiz").innerHTML = html;
+      document.getElementById("feedback").textContent = "";
+      document.getElementById("nextBtn").textContent = "Responder";
+      respondeu = false;
+    }
+
+    function nextQuestion() {
+      if (!respondeu) {
+        const marcada = document.querySelector(`input[name="q${atual}"]:checked`);
+        if (!marcada) {
+          document.getElementById("feedback").textContent = "Selecione uma opção!";
+          document.getElementById("feedback").style.color = "red";
+          return;
+        }
+        if (parseInt(marcada.value) === perguntas[atual].ans) {
+          acertos++;
+          document.getElementById("feedback").textContent = "✅ Resposta correta!";
+          document.getElementById("feedback").style.color = "green";
+        } else {
+          document.getElementById("feedback").textContent = "❌ Resposta incorreta!";
+          document.getElementById("feedback").style.color = "red";
+        }
+        document.getElementById("nextBtn").textContent = "Próxima";
+        respondeu = true;
+      } else {
+        atual++;
+        if (atual < perguntas.length) {
+          mostrarPergunta();
+        } else {
+          document.getElementById("quiz").innerHTML = "";
+          document.getElementById("nextBtn").style.display = "none";
+          document.getElementById("feedback").textContent = "";
+          document.getElementById("resultado").textContent =
+            `Você acertou ${acertos} de ${perguntas.length} questões.`;
+        }
+      }
+    }
+
+    mostrarPergunta();
+  </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Conteúdo de Estequiometria</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { margin:0; font-family:'Segoe UI',Arial; background:linear-gradient(135deg,#1e3a8a,#2563eb); color:white; overflow-x:hidden; }
+    header { text-align:center; padding:100px 20px 40px; background:rgba(0,0,0,0.5); }
+    h1 { font-size:48px; color:#facc15; animation:fadeInDown 1.5s ease; }
+    p { font-size:20px; max-width:700px; margin:0 auto 30px; animation:fadeInUp 2s ease; }
+    section { background:rgba(255,255,255,0.9); color:#1e3a8a; border-radius:12px; padding:20px; margin:20px auto; max-width:900px; box-shadow:0 6px 12px rgba(0,0,0,0.2); animation:popIn 1s ease; }
+    h2 { color:#2563eb; }
+    .btn { display:inline-block; margin-top:20px; padding:12px 24px; border-radius:8px; text-decoration:none; font-weight:bold; background:#facc15; color:#1e3a8a; transition:transform 0.3s, box-shadow 0.3s; }
+    .btn:hover { transform:scale(1.1); box-shadow:0 0 20px rgba(255,255,255,0.6); }
+    footer { text-align:center; margin-top:60px; padding:20px; background:rgba(0,0,0,0.4); animation:fadeIn 3s ease; }
+    @keyframes fadeInDown{from{opacity:0;transform:translateY(-50px);}to{opacity:1;transform:translateY(0);} }
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(50px);}to{opacity:1;transform:translateY(0);} }
+    @keyframes popIn{from{opacity:0;transform:scale(0.9);}to{opacity:1;transform:scale(1);} }
+    @keyframes fadeIn{from{opacity:0;}to{opacity:1;} }
+    .bubble{position:absolute;bottom:-100px;background:rgba(255,255,255,0.2);border-radius:50%;animation:rise 15s infinite ease-in;}
+    @keyframes rise{from{transform:translateY(0) scale(1);opacity:1;}to{transform:translateY(-1200px) scale(1.5);opacity:0;}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📘 Conteúdo de Estequiometria</h1>
+    <p></p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Origens Históricas</h2>
+      <p><strong>Joseph Louis Proust (1799)</strong> formulou a Lei das Proporções Definidas, mostrando que um composto químico sempre contém os mesmos elementos nas mesmas proporções em massa.</p>
+      <p><strong>John Dalton (1803)</strong> desenvolveu a Teoria Atômica, explicando por que as proporções químicas são constantes.</p>
+      <p><strong>Jöns Jacob Berzelius</strong> introduziu o conceito de pesos atômicos, permitindo cálculos quantitativos mais precisos.</p>
+      <p><strong>August Kekulé</strong> trouxe o conceito de estrutura química, conectando estequiometria com ligações e formas moleculares.</p>
+    </section>
+
+    <section>
+      <h2>Conceitos Fundamentais</h2>
+      <p>• <strong>Mol e Massa Molar</strong>: unidade de medida da quantidade de matéria, conectada ao número de Avogadro (6,022 × 10²³ partículas).</p>
+      <p>• <strong>Proporções em Reações</strong>: os coeficientes nas equações químicas representam relações em mols entre reagentes e produtos.</p>
+      <p>• <strong>Reagente Limitante</strong>: determina a quantidade máxima de produto formado.</p>
+      <p>• <strong>Rendimento Percentual</strong>: compara o resultado experimental com o teórico, conectando teoria e prática.</p>
+    </section>
+
+    <section>
+      <h2>Conexões Interdisciplinares</h2>
+      <p>A estequiometria dialoga com diversos campos:</p>
+      <ul>
+        <li><strong>Termodinâmica</strong>: energia envolvida nas reações químicas.</li>
+        <li><strong>Cinética Química</strong>: velocidade das reações e fatores que a influenciam.</li>
+        <li><strong>Química Orgânica</strong>: proporções e ligações em compostos complexos.</li>
+        <li><strong>Bioquímica</strong>: processos como a respiração celular dependem de cálculos estequiométricos.</li>
+        <li><strong>Educação Científica</strong>: estudos pedagógicos mostram que compreender estequiometria exige abordagens históricas e conceituais.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Exemplo Prático Interdisciplinar</h2>
+      <p>Na bioquímica, cálculos estequiométricos são usados para entender processos como a respiração celular:</p>
+      <p><code>C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O</code></p>
+      <p>A proporção entre glicose e oxigênio é fundamental para calcular o consumo energético e relacionar química com biologia.</p>
+    </section>
+
+    <a href="index.html" class="btn">← Voltar para a Capa</a>
+  </main>
+
+  <!-- Bolhas animadas -->
+  <div class="bubble" style="width:40px;height:40px;left:15%;animation-duration:12s;"></div>
+  <div class="bubble" style="width:60px;height:60px;left:45%;animation-duration:18s;"></div>
+  <div class="bubble" style="width:30px;height:30px;left:65%;animation-duration:10s;"></div>
+  <div class="bubble" style="width:50px;height:50px;left:80%;animation-duration:20s;"></div>
+
+  <footer>
+    © 2025 — Conteúdo de Química | Beatriz
+  </footer>
+</body>
+</html>

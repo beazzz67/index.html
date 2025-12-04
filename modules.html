@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Módulos de Estudo — Estequiometria Fácil</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: white;
+      overflow-x: hidden;
+    }
+    header {
+      text-align: center;
+      padding: 80px 20px 40px;
+      background: rgba(0,0,0,0.5);
+    }
+    h1 {
+      font-size: 48px;
+      margin-bottom: 10px;
+      color: #facc15;
+      animation: fadeInDown 1.5s ease;
+    }
+    p {
+      font-size: 20px;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      animation: fadeInUp 2s ease;
+    }
+    .modules {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+      animation: fadeIn 2.5s ease;
+    }
+    .card {
+      background: rgba(255,255,255,0.9);
+      color: #1e3a8a;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: popIn 1s ease;
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.3);
+    }
+    .card h2 {
+      margin-top: 0;
+      color: #2563eb;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      background: #facc15;
+      color: #1e3a8a;
+      transition: transform 0.2s;
+    }
+    .btn:hover { transform: scale(1.1); }
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px;
+      font-size: 14px;
+      background: rgba(0,0,0,0.4);
+      animation: fadeIn 3s ease;
+    }
+
+    /* ✨ Animações */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Bolhas animadas */
+    .bubble {
+      position: absolute;
+      bottom: -100px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      animation: rise 15s infinite ease-in;
+    }
+    @keyframes rise {
+      from { transform: translateY(0) scale(1); opacity: 1; }
+      to { transform: translateY(-1200px) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📚 Módulos de Estudo</h1>
+    <p>Explore os principais tópicos de estequiometria com explicações e atividades interativas.</p>
+  </header>
+
+  <main class="modules">
+    <div class="card">
+      <h2>Mol e Massa Molar</h2>
+      <p>Entenda a relação entre massa, mol e massa molar.</p>
+      <a href="lesson-mol.html" class="btn">Abrir</a>
+    </div>
+    <div class="card">
+      <h2>Proporções em Reações</h2>
+      <p>Aprenda a balancear equações e calcular proporções.</p>
+      <a href="lesson-reacao.html" class="btn">Abrir</a>
+    </div>
+    <div class="card">
+      <h2>Reagente Limitante</h2>
+      <p>Descubra quem limita a reação e calcule o produto formado.</p>
+      <a href="lesson-limitante.html" class="btn">Abrir</a>
+    </div>
+    <div class="card">
+      <h2>Rendimento Percentual</h2>
+      <p>Compare o rendimento teórico com o obtido na prática.</p>
+      <a href="lesson-rendimento.html" class="btn">Abrir</a>
+    </div>
+  </main>
+
+  <!-- Bolhas animadas -->
+  <div class="bubble" style="width:40px; height:40px; left:15%; animation-duration:12s;"></div>
+  <div class="bubble" style="width:60px; height:60px; left:45%; animation-duration:18s;"></div>
+  <div class="bubble" style="width:30px; height:30px; left:65%; animation-duration:10s;"></div>
+  <div class="bubble" style="width:50px; height:50px; left:80%; animation-duration:20s;"></div>
+
+  <footer>
+    © 2025 — Módulos de Química | Beatriz
+  </footer>
+</body>
+</html>
